@@ -73,7 +73,7 @@
       all: true,
       websites: key !== 'work.type.system',
       systems: key === 'work.type.system',
-      concepts: key === 'work.type.curiel' || key === 'work.type.concept'
+      concepts: key === 'work.type.curiel' || key === 'work.type.concept' || key === 'work.roma.type'
     };
   };
   let activeFilter = 'all';
