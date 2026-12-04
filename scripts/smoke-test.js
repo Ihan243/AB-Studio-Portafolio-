@@ -92,7 +92,7 @@ assert.match(js, /inquiryType/);
 assert.match(css, /\[hidden\]\s*\{\s*display:\s*none/);
 for (const route of routes) {
   const doc = read(`${route}/index.html`);
-  assert.match(doc, new RegExp(`https://ab-studio-portafolio\\.vercel\\.app/${route}/`));
+  assert.match(doc, new RegExp(`https://abstudio\\.digital/${route}/`));
   assert.match(doc, /class="route-mode" data-page="/);
   assert.match(doc, /content="[^\"]+"/);
 }
