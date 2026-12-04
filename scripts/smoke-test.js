@@ -652,3 +652,18 @@ assert.match(js,/lastInquirySubmissionId/);
   assert.ok(graph.some(x=>x['@type']==='WebPage' && x.url===url));
  }
 }
+
+// Footer remains legible on the dark surface in both theme modes.
+{
+ const footerCss=css.match(/(?:^|\n)\s*footer\s*\{([^}]+)\}/)[1];
+ const palette=Object.fromEntries([...footerCss.matchAll(/--footer-(text|strong|focus):(#\w{6})/g)].map(m=>[m[1],m[2]]));
+ const luminance=hex=>{const c=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];};
+ for(const background of ['#252522','#11120f']) for(const foreground of Object.values(palette)){
+  const a=luminance(background), b=luminance(foreground);
+  assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,'footer contrast '+foreground+' / '+background);
+ }
+ assert.equal(Object.keys(palette).length,3);
+ assert.match(css,/\.footer-brand\s*\{[^}]*color:var\(--footer-strong\)/);
+ assert.match(css,/footer \.footer-links a\.social-footer-instagram\s*\{[^}]*color:var\(--footer-strong\)/);
+ assert.match(css,/footer a:focus-visible, footer button:focus-visible\s*\{[^}]*outline:2px solid var\(--footer-focus\)/);
+}
