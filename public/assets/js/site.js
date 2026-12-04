@@ -901,33 +901,35 @@ function syncPublishedPrices(){
       } else if (isHome) window.scrollTo({ top:0, behavior:'smooth' });
       if (path === '/sitios-web/') window.scrollTo({ top:0, behavior:'instant' });
       const titles = {
-        '/':'AB Studio — Websites, systems & automation',
-        '/servicios/': currentLang === 'es' ? 'Servicios digitales — AB Studio' : 'Digital services — AB Studio',
-        '/pricing/': currentLang === 'es' ? 'Precios y cotizaciones — AB Studio' : 'Pricing & estimates — AB Studio',
-        '/business-management/': 'Business Management — AB Studio',
-        '/crm/': currentLang === 'es' ? 'CRM y gestión de clientes — AB Studio' : 'Customer CRM — AB Studio',
-        '/sitios-web/': currentLang === 'es' ? 'Diseño de páginas web — AB Studio' : 'Website design — AB Studio',
-        '/sistemas/': currentLang === 'es' ? 'Sistemas de reservas — AB Studio' : 'Booking systems — AB Studio',
-        '/seo/':'SEO & local search — AB Studio','/automatizacion/':'Automation — AB Studio',
-        '/empresa/': currentLang === 'es' ? 'Empresa — AB Studio' : 'Company — AB Studio','/blog/':'Blog — AB Studio',
-        '/proyectos/': currentLang === 'es' ? 'Proyectos — AB Studio' : 'Our work — AB Studio',
-        '/faq/': currentLang === 'es' ? 'Preguntas frecuentes — AB Studio' : 'Frequently Asked Questions — AB Studio'
+        "/": currentLang === 'es' ? "Diseño web y soluciones digitales | AB Studio" : "AB Studio | Web Design & Digital Solutions",
+        "/proyectos/": currentLang === 'es' ? "Portafolio de diseño web y proyectos | AB Studio" : "Web Design Portfolio & Digital Projects | AB Studio",
+        "/servicios/": currentLang === 'es' ? "Servicios digitales para pequeños negocios | AB Studio" : "Digital Services for Small Businesses | AB Studio",
+        "/pricing/": currentLang === 'es' ? "Precios de diseño web, CRM y SEO | AB Studio" : "Web Design, CRM & SEO Pricing | AB Studio",
+        "/business-management/": currentLang === 'es' ? "Paneles de gestión empresarial | AB Studio" : "Custom Business Management Dashboards | AB Studio",
+        "/crm/": currentLang === 'es' ? "CRM para pequeños negocios | AB Studio" : "Custom CRM for Small Businesses | AB Studio",
+        "/sitios-web/": currentLang === 'es' ? "Diseño web para pequeños negocios | AB Studio" : "Small Business Website Design | AB Studio",
+        "/sistemas/": currentLang === 'es' ? "Sistemas de reservas y administración | AB Studio" : "Custom Booking & Admin Systems | AB Studio",
+        "/seo/": currentLang === 'es' ? "Servicios SEO para pequeños negocios | AB Studio" : "SEO Services for Small Businesses | AB Studio",
+        "/automatizacion/": currentLang === 'es' ? "Automatización de procesos empresariales | AB Studio" : "Business Workflow Automation | AB Studio",
+        "/empresa/": currentLang === 'es' ? "Sobre AB Studio | Diseño y desarrollo digital" : "About AB Studio | Digital Design & Development",
+        "/blog/": currentLang === 'es' ? "Consejos de diseño web para negocios | AB Studio" : "Web Design & Small Business Digital Tips | AB Studio",
+        "/faq/": currentLang === 'es' ? "Preguntas frecuentes de diseño web | AB Studio" : "Web Design & Project FAQs | AB Studio"
       };
       document.title = titles[path] || titles['/'];
       const metaDescriptions = {
-        '/': currentLang === 'es' ? 'AB Studio crea páginas web, sistemas de reservas y soluciones digitales para pequeños negocios en Estados Unidos.' : 'AB Studio builds websites, booking systems, and practical automation for small businesses across the United States.',
-        '/servicios/': currentLang === 'es' ? 'Explora los servicios de AB Studio, incluidos Business Management y CRM, cada uno con su propia página.' : 'Explore AB Studio digital services. Business Management and CRM each have their own dedicated page.',
-        '/pricing/': currentLang === 'es' ? 'Consulta los precios de páginas web, Business Management, CRM y SEO. Configura una estimación con costos iniciales y mensuales.' : 'Compare AB Studio website, Business Management, CRM and SEO pricing. Build an estimate with setup and monthly fees.',
-        '/business-management/': currentLang === 'es' ? 'Conoce Business Management de AB Studio: panel administrativo opcional para productos, inventario, pedidos y operaciones.' : 'Business Management by AB Studio: an optional custom dashboard for products, inventory, orders and operations.',
-        '/crm/': currentLang === 'es' ? 'Conoce el CRM de AB Studio: gestiona contactos, oportunidades, ventas y seguimientos. Planes y precios independientes.' : 'AB Studio CRM: manage leads, contacts, sales opportunities and follow-ups. Compare dedicated CRM plans.',
-        '/sitios-web/': currentLang === 'es' ? 'Páginas web desde $1,100 y panel Business Management opcional. Compara planes y configura tu cotización con AB Studio.' : 'Business websites starting at $1,100. Compare plans and optional Business Management add-ons in AB Studio’s quote builder.',
-        '/sistemas/': currentLang === 'es' ? 'Sistemas de reservas y herramientas de administración adaptadas a tu negocio.' : 'Custom booking and administration systems tailored to your business workflow.',
-        '/seo/': currentLang === 'es' ? 'SEO técnico y visibilidad local para que más clientes encuentren tu negocio.' : 'SEO and local search visibility services for small businesses.',
-        '/automatizacion/': currentLang === 'es' ? 'Automatizaciones prácticas para formularios, mensajes y procesos de negocios.' : 'Practical automation for forms, messages and small business workflows.',
-        '/empresa/': currentLang === 'es' ? 'Conoce al equipo y proceso de trabajo de AB Studio.' : 'Meet the team and learn how AB Studio approaches web and software projects.',
-        '/blog/': currentLang === 'es' ? 'Consejos prácticos sobre páginas web, reservas y visibilidad online.' : 'Practical articles on websites, booking tools and local visibility for business owners.',
-        '/proyectos/': currentLang === 'es' ? 'Explora los proyectos, conceptos web y sistemas desarrollados por AB Studio.' : 'See the websites, concepts and digital systems showcased in the AB Studio portfolio.',
-        '/faq/': currentLang === 'es' ? 'Respuestas sobre precios, tiempos, dominio, hosting, revisiones y soporte de proyectos en AB Studio.' : 'Questions and answers about AB Studio website pricing, timelines, domains, revisions and support.'
+        '/': currentLang === 'es' ? 'AB Studio crea páginas web, sistemas de reservas y soluciones digitales para pequeños negocios en Estados Unidos.' : "Custom web design, booking systems, CRM and practical automation for small businesses in the United States. Explore AB Studio services and projects.",
+        '/servicios/': currentLang === 'es' ? 'Explora los servicios de AB Studio, incluidos Business Management y CRM, cada uno con su propia página.' : "Explore web design, booking systems, CRM, business management, SEO and automation services built around your small business.",
+        '/pricing/': currentLang === 'es' ? 'Consulta los precios de páginas web, Business Management, CRM y SEO. Configura una estimación con costos iniciales y mensuales.' : "Compare website packages, CRM, business management and SEO plans. Build an estimate with separate setup and monthly costs.",
+        '/business-management/': currentLang === 'es' ? 'Conoce Business Management de AB Studio: panel administrativo opcional para productos, inventario, pedidos y operaciones.' : "Manage products, inventory, orders and operations with a custom business dashboard, available as an optional website add-on.",
+        '/crm/': currentLang === 'es' ? 'Conoce el CRM de AB Studio: gestiona contactos, oportunidades, ventas y seguimientos. Planes y precios independientes.' : "Manage leads, contacts, sales opportunities and customer follow-ups with AB Studio CRM. Compare setup and monthly pricing.",
+        '/sitios-web/': currentLang === 'es' ? 'Páginas web desde $1,100 y panel Business Management opcional. Compara planes y configura tu cotización con AB Studio.' : "Explore professional website design and development for small businesses. Compare AB Studio plans and optional business management features.",
+        '/sistemas/': currentLang === 'es' ? 'Sistemas de reservas y herramientas de administración adaptadas a tu negocio.' : "Streamline reservations and day-to-day operations with booking flows, dashboards and administration systems tailored to your business.",
+        '/seo/': currentLang === 'es' ? 'SEO técnico y visibilidad local para que más clientes encuentren tu negocio.' : "Improve your website's technical SEO and local search visibility with AB Studio. Build a stronger foundation for customers to discover your business.",
+        '/automatizacion/': currentLang === 'es' ? 'Automatizaciones prácticas para formularios, mensajes y procesos de negocios.' : "Simplify repetitive work with practical automation for inquiries, customer messages, forms and business workflows.",
+        '/empresa/': currentLang === 'es' ? 'Conoce al equipo y proceso de trabajo de AB Studio.' : "Meet the team behind AB Studio and learn how we approach website design, software systems and digital projects for small businesses.",
+        '/blog/': currentLang === 'es' ? 'Consejos prácticos sobre páginas web, reservas y visibilidad online.' : "Explore practical guidance on websites, booking systems and local search visibility for small business owners.",
+        '/proyectos/': currentLang === 'es' ? 'Explora los proyectos, conceptos web y sistemas desarrollados por AB Studio.' : "Explore AB Studio's website designs, booking experiences and digital business projects, including selected concepts and demonstrations.",
+        '/faq/': currentLang === 'es' ? 'Respuestas sobre precios, tiempos, dominio, hosting, revisiones y soporte de proyectos en AB Studio.' : "Find answers about AB Studio website pricing, timelines, revisions, domains, hosting and ongoing support before starting your project."
       };
       const descriptionTag = document.querySelector('meta[name="description"]');
       if (descriptionTag) descriptionTag.setAttribute('content',metaDescriptions[path] || metaDescriptions['/']);

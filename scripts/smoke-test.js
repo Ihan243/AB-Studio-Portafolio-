@@ -629,3 +629,26 @@ assert.match(js,/lastInquirySubmissionId/);
  }
  assert.ok(!read('public/assets/js/site.js').includes('https://ab-studio-portafolio.vercel.app'));
 }
+
+// Page-specific metadata and structured-data identity checks.
+{
+ const origin='https://abstudio.digital';
+ const urls=[...read('public/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+ const titles=new Set();
+ for(const url of urls){
+  const p=new URL(url).pathname;
+  const path='public'+(p.endsWith('/')?p+'index.html':p);
+  const html=read(path);
+  const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const desc=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(title && !titles.has(title),path+' unique title'); titles.add(title);
+  assert.ok(desc,path+' description');
+  assert.ok(html.includes('<meta property="og:title" content="'+title+'">'),path+' matching OG title');
+  assert.ok(html.includes('<meta name="twitter:title" content="'+title+'">'),path+' matching Twitter title');
+  const data=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const graph=data['@graph'];
+  assert.ok(graph.some(x=>x['@type']==='Organization' && x['@id']===origin+'/#organization'));
+  assert.ok(graph.some(x=>x['@type']==='WebSite' && x.url===origin+'/'));
+  assert.ok(graph.some(x=>x['@type']==='WebPage' && x.url===url));
+ }
+}
