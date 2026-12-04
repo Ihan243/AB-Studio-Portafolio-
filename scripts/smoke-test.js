@@ -49,7 +49,7 @@ assert.match(js, /"\/faq\/": "faq-page"/);
 assert.match(js, /"nav.faq":"FAQ"/);
 assert.match(css, /AB Studio dedicated FAQ page and navigation/);
 assert.ok(faqConfig.rewrites.some(rule => rule.source === '/faq/' && rule.destination === '/faq/index.html'));
-assert.match(read('public/sitemap.xml'), /https:\/\/ab-studio-portafolio\.vercel\.app\/faq\//);
+assert.match(read('public/sitemap.xml'), /https:\/\/abstudio\.digital\/faq\//);
 
 const routes = ['servicios', 'business-management', 'crm', 'sitios-web', 'sistemas', 'seo', 'automatizacion', 'empresa', 'blog', 'proyectos'];
 
@@ -132,8 +132,8 @@ for (const page of ['servicios','business-management','crm','sistemas','seo','au
   assert.match(content, /class="intro-art intro-art--/);
 }
 
-assert.match(read('public/sitemap.xml'), /https:\/\/ab-studio-portafolio\.vercel\.app\/sitios-web\//);
-assert.match(read('public/sitemap.xml'), /https:\/\/ab-studio-portafolio\.vercel\.app\/proyectos\//);
+assert.match(read('public/sitemap.xml'), /https:\/\/abstudio\.digital\/sitios-web\//);
+assert.match(read('public/sitemap.xml'), /https:\/\/abstudio\.digital\/proyectos\//);
 assert.match(read('vercel.json'), /proyectos\/index\.html/);
 assert.match(read('public/robots.txt'), /Sitemap:/);
 assert.ok(fs.existsSync(path.join(root,'public/assets/portfolio/floreria-muniz.webp')));
@@ -380,11 +380,11 @@ for (const slug of ['business-management','crm']) {
   const source = read(slug+'/index.html');
   assert.equal(source,output,'Source/public page mismatch: '+slug);
   assert.ok(output.includes('data-page="'+(slug==='crm'?'crm':'management')+'"'));
-  assert.ok(output.includes('https://ab-studio-portafolio.vercel.app/'+slug+'/'));
+  assert.ok(output.includes('https://abstudio.digital/'+slug+'/'));
   assert.match(output,/id="route-page"/);
   assert.match(output,/id="homeInquiryForm"/);
   assert.doesNotMatch(output,/id="services"/);
-  assert.ok(read('public/sitemap.xml').includes('https://ab-studio-portafolio.vercel.app/'+slug+'/'));
+  assert.ok(read('public/sitemap.xml').includes('https://abstudio.digital/'+slug+'/'));
   const entry=JSON.parse(read('vercel.json')).rewrites.find(x=>x.source==='/'+slug+'/');
   assert.equal(entry?.destination,'/'+slug+'/index.html');
   assert.ok(js.includes('"/'+slug+'/":'));
@@ -441,7 +441,7 @@ for (const prefix of ['', 'public/']) {
 for(const route of ["pricing.html","public/pricing.html","pricing/index.html","public/pricing/index.html"]){
   const html=read(route);
   assert.match(html,/data-page="pricing"/);
-  assert.match(html,/https:\/\/ab-studio-portafolio\.vercel\.app\/pricing\.html/);
+  assert.match(html,/https:\/\/abstudio\.digital\/pricing\.html/);
   assert.match(html,/id="route-page"/);
   assert.match(html,/<noscript>/);
   assert.match(html,/data-copy="nav\.pricing"/);
@@ -486,7 +486,7 @@ assert.match(css,/@media\(max-width:1100px\)/);
 const pricingConfig=JSON.parse(read('vercel.json'));
 assert.ok(pricingConfig.redirects.some(x=>x.source==='/pricing/'&&x.destination==='/pricing.html'));
 assert.ok(pricingConfig.redirects.some(x=>x.source==='/precios/'&&x.destination==='/pricing.html'));
-assert.match(read('public/sitemap.xml'),/https:\/\/ab-studio-portafolio\.vercel\.app\/pricing\.html/);
+assert.match(read('public/sitemap.xml'),/https:\/\/abstudio\.digital\/pricing\.html/);
 const priceEngine=new Function(pricingCore+js.slice(quoteStart,quoteEnd)+js.slice(crmStart,crmEnd)+';return {abPrices,pricingPageMarkup,pricingCalculate};')();
 for(const lang of ["en","es"]){
   const markup=priceEngine.pricingPageMarkup(lang);
@@ -609,3 +609,23 @@ assert.match(crmRateLimitSql,/grant execute on function public\.crm_rate_limit_c
 assert.match(crmIntake,/CRM_RATE_LIMIT_ENABLED/);
 assert.match(crmIntake,/crm_rate_limit_check/);
 assert.match(js,/lastInquirySubmissionId/);
+
+// Official SEO domain consistency regression.
+{
+ const base = 'https://abstudio.digital';
+ const urls = [...read('public/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+ assert.equal(urls.length, new Set(urls).size);
+ assert.equal(urls.length, 13);
+ assert.ok(read('public/robots.txt').includes('Sitemap: '+base+'/sitemap.xml'));
+ for(const url of urls){
+  assert.ok(url.startsWith(base+'/'));
+  const pathname = new URL(url).pathname;
+  const file = 'public'+(pathname.endsWith('/') ? pathname+'index.html' : pathname);
+  const html = read(file);
+  assert.ok(html.includes('<link rel="canonical" href="'+url+'">'),file+' canonical');
+  assert.ok(html.includes('<meta property="og:url" content="'+url+'">'),file+' og:url');
+  assert.ok(!/name="robots" content="noindex/i.test(html),file+' noindex');
+  for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
+ }
+ assert.ok(!read('public/assets/js/site.js').includes('https://ab-studio-portafolio.vercel.app'));
+}

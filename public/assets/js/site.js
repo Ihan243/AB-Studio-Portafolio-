@@ -932,7 +932,7 @@ function syncPublishedPrices(){
       const descriptionTag = document.querySelector('meta[name="description"]');
       if (descriptionTag) descriptionTag.setAttribute('content',metaDescriptions[path] || metaDescriptions['/']);
       const canonicalTag = document.querySelector('link[rel="canonical"]');
-      const currentUrl = `https://ab-studio-portafolio.vercel.app${path === '/pricing/' ? '/pricing.html' : path}`;
+      const currentUrl = `https://abstudio.digital${path === '/pricing/' ? '/pricing.html' : path}`;
       if (canonicalTag) canonicalTag.href = currentUrl;
       const ogUrlTag = document.querySelector('meta[property="og:url"]');
       if (ogUrlTag) ogUrlTag.content = currentUrl;
